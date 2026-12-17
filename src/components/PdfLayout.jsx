@@ -12,7 +12,7 @@ const PdfLayout = forwardRef(({ formData }, ref) => {
     };
     
     const invoiceCounter = getInvoiceCounter();
-    const invoiceNumber = `WBPL/${financialYear}/${invoiceCounter.toString().padStart(2, '0')}`;
+    const invoiceNumber = `TECHAURA/${financialYear}/${invoiceCounter.toString().padStart(2, '0')}`;
     const items = formData?.items || [];
 
     const calculateItemTotals = (item) => {
@@ -98,7 +98,7 @@ const PdfLayout = forwardRef(({ formData }, ref) => {
 
                     <div style={pdfStyles.billedByColumn}>
                         <h3 style={pdfStyles.sectionTitle}>Billed By:</h3>
-                        <p style={pdfStyles.detailItem}>WebWave Business Pvt. Ltd.</p>
+                        <p style={pdfStyles.detailItem}>TECH AURA PVT. LTD.</p>
                         <p style={pdfStyles.detailItem}>S-21 1st Floor Ajay Enclave</p>
                         <p style={pdfStyles.detailItem}>Subhash Nagar, New Delhi 110027</p>
                         <p style={pdfStyles.detailItem}><strong>GSTIN:</strong> 07AADCW8027D1ZE</p>
@@ -188,7 +188,7 @@ const PdfLayout = forwardRef(({ formData }, ref) => {
                 </div>
                 <div style={pdfStyles.bankBox}>
                     <h3 style={pdfStyles.bankBoxTitle}>Billed By:</h3>
-                    <p style={pdfStyles.detailItem}><strong>Account Name:</strong> Webwave Business Pvt Ltd</p>
+                    <p style={pdfStyles.detailItem}><strong>Account Name:</strong> TECH AURA PVT LTD</p>
                     <p style={pdfStyles.detailItem}><strong>Account Number:</strong> 923020060598477</p>
                     <p style={pdfStyles.detailItem}><strong>IFSC:</strong> UTIB0004098</p>
                     <p style={pdfStyles.detailItem}><strong>Branch Name:</strong> Ajay Enclave</p>
