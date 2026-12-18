@@ -12,19 +12,36 @@ const PdfLayout = forwardRef(({ formData }, ref) => {
     };
     
     const invoiceCounter = getInvoiceCounter();
-    const invoiceNumber = `TECHAURA/${financialYear}/${invoiceCounter.toString().padStart(2, '0')}`;
+    const invoiceNumber = `GCSC/${financialYear}/${invoiceCounter.toString().padStart(2, '0')}`;
     const items = formData?.items || [];
+    const gstCalculation = formData?.gstCalculation || "exclusive";
 
     const calculateItemTotals = (item) => {
-        const amount = parseFloat(item.amount) || 0;
+        const enteredAmount = parseFloat(item.amount) || 0;
         const igstRate = 18;
         const cgstRate = 0;
         const sgstRate = 0;
+        const totalGstRate = igstRate + cgstRate + sgstRate;
 
-        const igstAmount = amount * (igstRate / 100);
-        const cgstAmount = amount * (cgstRate / 100);
-        const sgstAmount = amount * (sgstRate / 100);
-        const total = amount + igstAmount + cgstAmount + sgstAmount;
+        let amount;
+        let igstAmount;
+        let cgstAmount;
+        let sgstAmount;
+        let total;
+
+        if (gstCalculation === "inclusive") {
+            amount = enteredAmount / (1 + totalGstRate / 100);
+            igstAmount = amount * (igstRate / 100);
+            cgstAmount = amount * (cgstRate / 100);
+            sgstAmount = amount * (sgstRate / 100);
+            total = enteredAmount;
+        } else {
+            amount = enteredAmount;
+            igstAmount = amount * (igstRate / 100);
+            cgstAmount = amount * (cgstRate / 100);
+            sgstAmount = amount * (sgstRate / 100);
+            total = amount + igstAmount + cgstAmount + sgstAmount;
+        }
 
         return {
             amount,
@@ -94,15 +111,18 @@ const PdfLayout = forwardRef(({ formData }, ref) => {
                         <p style={pdfStyles.detailItem}><strong>Invoice No:</strong> {invoiceNumber}</p>
                         <p style={pdfStyles.detailItem}><strong>Invoice Date:</strong> {formatField(formData?.date)}</p>
                         <p style={pdfStyles.detailItem}><strong>Due Date:</strong> {formatField(formData?.adate)}</p>
+                        <p style={pdfStyles.detailItem}>
+                            <strong>GST Calculation:</strong> {gstCalculation === "inclusive" ? "Inclusive" : "Exclusive"}
+                        </p>
                     </div>
 
                     <div style={pdfStyles.billedByColumn}>
                         <h3 style={pdfStyles.sectionTitle}>Billed By:</h3>
-                        <p style={pdfStyles.detailItem}>TECH AURA PVT. LTD.</p>
-                        <p style={pdfStyles.detailItem}>S-21 1st Floor Ajay Enclave</p>
-                        <p style={pdfStyles.detailItem}>Subhash Nagar, New Delhi 110027</p>
-                        <p style={pdfStyles.detailItem}><strong>GSTIN:</strong> 07AADCW8027D1ZE</p>
-                        <p style={pdfStyles.detailItem}><strong>PAN:</strong> AADCW8027D</p>
+                        <p style={pdfStyles.detailItem}>GIRDHARI CRYGENIC AND SEMEN COMPANY</p>
+                        <p style={pdfStyles.detailItem}>34-A, OM SHIV NAGAR, BASSI, KANOTA,</p>
+                        <p style={pdfStyles.detailItem}> AGRA ROAD, JAIPUR, RAJASTHAN – 303012</p>
+                        <p style={pdfStyles.detailItem}><strong>GSTIN:</strong> 08CZOPK862FIZ2</p>
+                        <p style={pdfStyles.detailItem}><strong>PAN:</strong> 08CZOPK862F</p>
                     </div>
 
                     <div style={pdfStyles.billedToColumn}>
@@ -176,24 +196,17 @@ const PdfLayout = forwardRef(({ formData }, ref) => {
 
                 <div style={pdfStyles.footerNote}>
                     <p style={pdfStyles.noteText}>
-                        Our company endeavors to provide our best services to our valuable clients.
-                        However, if any of our valuable clients feel deprived due to any wrong or
-                        misleading information, service, package, deficiency in providing any or all of
-                        our services or packages, or misbehavior or misrepresentation by any of our
-                        employees, then such person, client, company, or any other entity may report
-                        this matter to our official email (feedback@globalb2bmart.com) within 15
-                        days since it comes to their knowledge. *Verified & Contactable Buyers as
-                        per the chosen package(based on current availability on globalb2bmart.com)
+                        GIRDHARI CRYGENIC AND SEMEN COMPANY endeavors to provide the best possible services to its valuable clients. However, if any client feels dissatisfied due to incorrect or misleading information, service, package, deficiency in the provision of any service or package, or any misconduct, misbehavior, or misrepresentation by any of our employees, such person, client, company, or any other entity may report the matter to our official contact details within 15 days from the date of becoming aware of the issue.
                     </p>
                 </div>
                 <div style={pdfStyles.bankBox}>
                     <h3 style={pdfStyles.bankBoxTitle}>Billed By:</h3>
-                    <p style={pdfStyles.detailItem}><strong>Account Name:</strong> TECH AURA PVT LTD</p>
-                    <p style={pdfStyles.detailItem}><strong>Account Number:</strong> 923020060598477</p>
-                    <p style={pdfStyles.detailItem}><strong>IFSC:</strong> UTIB0004098</p>
-                    <p style={pdfStyles.detailItem}><strong>Branch Name:</strong> Ajay Enclave</p>
+                    <p style={pdfStyles.detailItem}><strong>Account Name:</strong> GIRDHARI CRYGENIC AND SEMEN COMPANY</p>
+                    <p style={pdfStyles.detailItem}><strong>Account Number:</strong> 50200071936310</p>
+                    <p style={pdfStyles.detailItem}><strong>IFSC:</strong> HDFC0004860</p>
+                    <p style={pdfStyles.detailItem}><strong>Branch Name:</strong>VIJAI MUKUNDPURA HIRAWALA </p>
                     <p style={pdfStyles.detailItem}>
-                        <strong>Address:</strong> Ground Floor, Property No. 26/1, Ajay Enclave, New Ajanta Cinema, New Delhi - 110026
+                        <strong>Address:</strong> HDFC BANK, SHOP NO. 19 & 20, VIJAI MUKUNDPURA, HIRAWALA NAYLA ROAD, JAIPUR, RAJASTHAN – 303012.
                     </p>
                 </div>
                 <div style={pdfStyles.signatureContainer}>

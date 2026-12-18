@@ -283,6 +283,7 @@ const OurFormComponent = () => {
         pan: "",
         date: "",
         adate: "",
+        gstCalculation: "exclusive",
         items: [
             {
                 description: "",
@@ -405,6 +406,17 @@ const OurFormComponent = () => {
                         onChange={handleChange}
                         required
                     />
+
+                    <label>GST Calculation:</label>
+                    <select
+                        name="gstCalculation"
+                        value={formData.gstCalculation}
+                        onChange={handleChange}
+                        required
+                    >
+                        <option value="exclusive">Exclusive</option>
+                        <option value="inclusive">Inclusive</option>
+                    </select>
 
                     <label>PAN Number:</label>
                     <input
